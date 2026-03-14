@@ -72,5 +72,5 @@ All rights not expressly granted are reserved.
 [Omeka forum]: https://forum.omeka.org/c/omeka-s/modules
 [module issues]: https://github.com/omeka-s-modules/CSVImport/issues
 [GNU/GPL v3]: https://www.gnu.org/licenses/gpl-3.0.html
-[Daniel-KM]: https://github.com/Daniel-KM "Daniel Berthereau"
+[Daniel-KM]: https://gitlab.com/Daniel-KM "Daniel Berthereau"
 
