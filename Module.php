@@ -1,6 +1,12 @@
 <?php
 namespace CSVImport;
 
+// Load the module dependencies when installed as a zip.
+// With composer, libraries are stored in omeka vendor/ and the module has none.
+if (file_exists(__DIR__ . '/vendor/autoload.php')) {
+    require_once __DIR__ . '/vendor/autoload.php';
+}
+
 use Omeka\Module\AbstractModule;
 use Laminas\ModuleManager\ModuleManager;
 use Laminas\ServiceManager\ServiceLocatorInterface;
@@ -9,7 +15,6 @@ class Module extends AbstractModule
 {
     public function init(ModuleManager $moduleManager)
     {
-        require_once __DIR__ . '/vendor/autoload.php';
     }
 
     public function getConfig()
