@@ -140,14 +140,19 @@ class Import extends AbstractJob
 
         $this->checkOptions();
         if ($this->hasErr) {
-            return $this->endJob();
+            $this->endJob();
+            throw new \Omeka\Job\Exception\RuntimeException(
+                'The import options are not valid.' // @translate
+            );
         }
 
         $source = $this->getSource($filepath, $this->getArg('media_type'));
         if (empty($source)) {
             $this->hasErr = true;
-            $this->logger->err('The file seems empty.'); // @translate
-            return $this->endJob();
+            $this->endJob();
+            throw new \Omeka\Job\Exception\RuntimeException(
+                'The file seems empty.' // @translate
+            );
         }
         $source->init($config);
         $source->setSource($filepath);
@@ -155,8 +160,10 @@ class Import extends AbstractJob
         $this->source = $source;
         if (!$source->isValid()) {
             $this->hasErr = true;
-            $this->logger->err('The file is not valid.'); // @translate
-            return $this->endJob();
+            $this->endJob();
+            throw new \Omeka\Job\Exception\RuntimeException(
+                'The file is not valid.' // @translate
+            );
         }
 
         // The main identifier property may be used as term or as id in some
