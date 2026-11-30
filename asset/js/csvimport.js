@@ -3,7 +3,7 @@
  */
 (function ($) {
 
-    $(document).ready(function() {
+    $(function() {
         /*
          * Init.
          */
@@ -142,7 +142,7 @@
          * Batch edit options.
          */
 
-        $('.batch-edit input[type="checkbox"], .batch-edit .select-all').change(function() {
+        $('.batch-edit input[type="checkbox"], .batch-edit .select-all').on('change', function() {
             if ($('.column-select:checked').length > 0) {
                 batchEditButton.removeClass('inactive').addClass('active');
             } else {
@@ -165,7 +165,7 @@
          * Sidebar actions (data mapping and options on the active element).
          */
 
-        $('#resource-type-column').change(function() {
+        $('#resource-type-column').on('change', function() {
             $('.mapping.resource-type').remove();
             var resourceTypeSelect = $(this);
             var flagName = resourceTypeSelect.data('flag-name');
@@ -269,7 +269,7 @@
                     newMappingLi.text(`${targetLi.data('child-search')}  (${targetLi.data('property-term')})`);
                     newMappingLi.append(actionsHtml, newInput);
                     // For ergonomy, group elements by type.
-                    var existingMappingLi = activeElement.find('ul.mappings .property').filter(':last');
+                    var existingMappingLi = activeElement.find('ul.mappings .property').last();
                     if (existingMappingLi.length) {
                         existingMappingLi.after(newMappingLi);
                     } else {
@@ -387,7 +387,7 @@
                 var newInput = $('<input type="hidden"></input>').attr('name', flagName).attr('value', flagValue);
                 var newMappingLi = $('<li class="mapping ' + flagLiClass + '">' + flagLabel  + actionsHtml  + '</li>');
                 newMappingLi.append(newInput);
-                var existingMappingLi = activeElement.find('ul.mappings .' + flagLiClass).filter(':last');
+                var existingMappingLi = activeElement.find('ul.mappings .' + flagLiClass).last();
                 if (existingMappingLi.length) {
                     existingMappingLi.after(newMappingLi);
                 } else {
@@ -433,7 +433,7 @@
             }
         }
         toggleActionOptions();
-        $('#action').change(toggleActionOptions);
+        $('#action').on('change', toggleActionOptions);
     });
 
 })(jQuery);
