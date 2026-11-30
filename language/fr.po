@@ -55,7 +55,7 @@ msgstr "Importer les valeurs comme privées"
 #: view/common/options-sidebar.phtml:28
 msgid "This will override language settings in basic import settings."
 msgstr ""
-"Ceci annulera les paramètres de langue dans les paramètres d'importation "
+"Ceci annulera les paramètres de langue dans les paramètres d’importation "
 "standard."
 
 #: view/common/options-sidebar.phtml:35
@@ -72,7 +72,7 @@ msgstr ""
 
 #: view/csv-import/index/index.phtml:8
 msgid "Import Settings"
-msgstr "Paramètres d'importation"
+msgstr "Paramètres d’importation"
 
 #: view/csv-import/index/index.phtml:8 view/csv-import/index/map.phtml:19
 #: view/csv-import/index/past-imports.phtml:7
@@ -198,7 +198,7 @@ msgstr "Détails de la tâche"
 msgid ""
 "Problems were detected with the import. Check the job's log for details."
 msgstr ""
-"Des problèmes ont été détectés lors de l'importation.\n"
+"Des problèmes ont été détectés lors de l’importation.\n"
 " Consultez le journal de bord pour plus de détails."
 
 #: view/csv-import/index/past-imports.phtml:78
@@ -775,7 +775,7 @@ msgstr ""
 
 #: src/Form/ImportForm.php:141
 msgid "A note about the purpose or source of this import"
-msgstr "Note sur l'objectif ou la source de cette importation"
+msgstr "Note sur l’objectif ou la source de cette importation"
 
 #: src/Controller/IndexController.php:97
 msgid "The format of the source cannot be detected."
